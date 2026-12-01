@@ -428,24 +428,41 @@ const loadProofHistory = async (
             item.fields?.ProofFileName ||
             "",
 
-          proofUrl:
-  item.fields?.ProofURL ||
-  (
-    item.fields?.ProofFileName
-      ? `https://frontierbankoftexas.sharepoint.com/Marketing%20Request%20Uploads/${
-          request?.typeTitle ===
-          "Marketing Materials"
-            ? "Marketing%20Materials"
-            : request?.typeTitle ===
-              "Business Cards"
-            ? "Business%20Cards"
-            : "Advertisements"
-        }/${request?.requestNumber}/${encodeURIComponent(
-          item.fields.ProofFileName
-        )}?web=1`
-      : ""
-  ),
-  
+          proofUrl: (() => {
+  const fields = item.fields || {};
+
+  const requestNumber =
+    fields.RequestNumber || "";
+
+  const fileName =
+    fields.ProofFileName || "";
+
+  const requestType =
+    request?.typeTitle || "";
+
+  if (!requestNumber || !fileName) {
+    return "";
+  }
+
+  const category =
+    requestType === "Marketing Materials"
+      ? "Marketing Materials"
+      : requestType === "Business Cards"
+      ? "Business Cards"
+      : "Advertisements";
+
+  return (
+    "https://frontierbankoftexas.sharepoint.com/" +
+    "Marketing%20Request%20Uploads/" +
+    encodeURIComponent(category) +
+    "/" +
+    encodeURIComponent(requestNumber) +
+    "/" +
+    encodeURIComponent(fileName) +
+    "?web=1"
+  );
+})(),
+
 
           reviewStatus:
             item.fields?.ReviewStatus ||
