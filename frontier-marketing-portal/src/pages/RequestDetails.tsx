@@ -238,7 +238,9 @@ console.log(
 }
 
 await loadProofHistory(
-  request.id
+  request.id,
+  request.typeTitle,
+  request.requestNumber
 );
 
 setProofFile(null);
@@ -344,7 +346,9 @@ const submitProofReview = async () => {
 }
 
 await loadProofHistory(
-  request.id
+  request.id,
+  request.typeTitle,
+  request.requestNumber
 );
 
 setProofDecision("");
@@ -383,7 +387,9 @@ setProofFeedback("");
 };
 
 const loadProofHistory = async (
-  requestId: string
+  requestId: string,
+  requestType: string,
+  requestNumber: string
 ) => {
   try {
     const response =
@@ -436,9 +442,6 @@ const loadProofHistory = async (
 
   const fileName =
     fields.ProofFileName || "";
-
-  const requestType =
-    request?.typeTitle || "";
 
   if (!requestNumber || !fileName) {
     return "";
@@ -509,8 +512,10 @@ const loadProofHistory = async (
 setRequest(found);
 if (found) {
   await loadProofHistory(
-    found.id
-  );
+  found.id,
+  found.typeTitle,
+  found.requestNumber
+);
 }
 if (found) {
   localStorage.setItem(
