@@ -1,0 +1,15 @@
+export const BRANCHES = [
+  "Elgin Headquarters",
+  "Smithville Branch",
+  "Smithville Commercial Office",
+  "Manor Branch",
+  "Bastrop Branch",
+  "Bastrop Executive Office",
+  "Georgetown Branch",
+  "Taylor Branch",
+  "Round Rock Branch",
+  "Leander Branch",
+  "Austin Commercial Office",
+  "Austin Branch",
+  "Buda Branch",
+] as const;

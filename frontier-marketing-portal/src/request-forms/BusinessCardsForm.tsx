@@ -65,7 +65,12 @@ const branchData: Record<string, BranchInfo> = {
   "Austin Commercial Office": {
     address:
       "2200 Lake Austin Blvd, Austin, TX 78703",
-    phone: "(512) 970-0656",
+    phone: "(512) 648-2220",
+  },
+
+  "Austin Branch": {
+    address: "5600 Burnet Rd, Austin, TX 78756",
+    phone: "(512) 402-6995",
   },
 
   "Buda Branch": {

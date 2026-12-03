@@ -8,6 +8,7 @@ import { useMsal } from "@azure/msal-react";
 import { useNavigate } from "react-router-dom";
 
 import { create } from "../services/store";
+import { BRANCHES } from "../data/branches";
 
 export default function MarketingMaterialsForm() {
     const { accounts } = useMsal();
@@ -166,63 +167,27 @@ branchDepartment: branch,
   Branch
 
   <select
-    value={branch}
-    onChange={(e) =>
-      setBranch(e.target.value)
-    }
-  >
-    <option value="">
-      Select Branch
-    </option>
+  value={branch}
+  onChange={(e) =>
+    setBranch(e.target.value)
+  }
+  required
+>
+  <option value="">
+    Select Branch
+  </option>
 
-    <option>
-      Elgin Headquarters
-    </option>
-
-    <option>
-      Smithville Branch
-    </option>
-
-    <option>
-      Smithville Commercial Office
-    </option>
-
-    <option>
-      Manor Branch
-    </option>
-
-    <option>
-      Bastrop Branch
-    </option>
-
-    <option>
-      Bastrop Executive Office
-    </option>
-
-    <option>
-      Georgetown Branch
-    </option>
-
-    <option>
-      Taylor Branch
-    </option>
-
-    <option>
-      Round Rock Branch
-    </option>
-
-    <option>
-      Leander Branch
-    </option>
-
-    <option>
-      Austin Commercial Office
-    </option>
-
-    <option>
-      Buda Branch
-    </option>
-  </select>
+  {BRANCHES.map(
+    (branchName) => (
+      <option
+        key={branchName}
+        value={branchName}
+      >
+        {branchName}
+      </option>
+    )
+  )}
+</select>
 </label>
           <label>
             Material Type

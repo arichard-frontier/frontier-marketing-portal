@@ -10,6 +10,8 @@ import { useNavigate } from "react-router-dom";
 
 import { create } from "../services/store";
 
+import { BRANCHES } from "../data/branches";
+
 export default function SocialMediaForm() {
     const { accounts } = useMsal();
   const navigate = useNavigate();
@@ -350,70 +352,32 @@ if (!request) {
             />
           </label>
 
-          <label>
-            Branch
+     <label>
+  Branch
 
-            <select
-              value={branch}
-              onChange={(e) =>
-                setBranch(
-                  e.target.value
-                )
-              }
-            >
-              <option value="">
-                Select Branch
-              </option>
+  <select
+    value={branch}
+    onChange={(e) =>
+      setBranch(e.target.value)
+    }
+    required
+  >
+    <option value="">
+      Select Branch
+    </option>
 
-              <option>
-                Elgin Headquarters
-              </option>
-
-              <option>
-                Smithville Branch
-              </option>
-
-              <option>
-                Smithville Commercial Office
-              </option>
-
-              <option>
-                Manor Branch
-              </option>
-
-              <option>
-                Bastrop Branch
-              </option>
-
-              <option>
-                Bastrop Executive Office
-              </option>
-
-              <option>
-                Georgetown Branch
-              </option>
-
-              <option>
-                Taylor Branch
-              </option>
-
-              <option>
-                Round Rock Branch
-              </option>
-
-              <option>
-                Leander Branch
-              </option>
-
-              <option>
-                Austin Commercial Office
-              </option>
-
-              <option>
-                Buda Branch
-              </option>
-            </select>
-          </label>
+    {BRANCHES.map(
+      (branchName) => (
+        <option
+          key={branchName}
+          value={branchName}
+        >
+          {branchName}
+        </option>
+      )
+    )}
+  </select>
+</label>
 
           <label>
             What Would You Like Posted? (ex: event promotion, photos from a past event, branch activity)
